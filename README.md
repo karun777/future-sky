@@ -13,7 +13,6 @@ social emergence, and living systems.
 
 ## Current Status
 
-This repository represents the commissioned Neptune Lounge v2 baseline.
+The public repository contains the Neptune Lounge baseline and reviewed game source. The live installation and authoring branches develop on Neptune Lounge.
 
-The project is under active development and serves as the canonical
-source for the Future Sky server.
+[5 December 2026 update — playable rehearsals, room sense and faction markets](docs/updates/2026-12-05.md)

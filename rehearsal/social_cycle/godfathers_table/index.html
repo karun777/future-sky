@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1220"><title>The Godfather’s Table · Future Sky</title>
+  <link rel="stylesheet" href="table.css">
+</head>
+<body>
+<header class="mast">
+  <div class="brand"><span class="orbital" aria-hidden="true"></span>FUTURE SKY</div>
+  <span class="location">TRITON CENTRAL <i>/</i> LOWER DOCKS</span>
+  <div class="tools"><button id="seatsBtn">Seats</button><button id="rulesBtn">House rules</button></div>
+</header>
+<main>
+  <section class="head"><div><span class="eyebrow">Social cycle console</span><h1>The Godfather’s Table</h1></div>
+    <div class="readouts"><div class="readout"><small>Hand</small><b id="handNo">01</b></div>
+      <div class="readout"><small>Trump suit</small><b id="trumpRead">—</b></div></div>
+  </section>
+  <section class="arena" aria-label="Lower Docks card table">
+    <div class="bank left" id="bankLeft"></div>
+    <div class="window">
+      <div class="window-top"><span><i class="light"></i> Stardock overlook</span><span id="centreInfo"></span></div>
+      <div id="centre" class="centre"></div>
+      <div class="window-bottom"><span>The chair</span><b id="chairRead"></b></div>
+    </div>
+    <div class="bank right" id="bankRight"></div>
+  </section>
+  <section class="tray" aria-label="Seat console">
+    <div class="tray-head"><div><span class="eyebrow" id="seatTitle">Your seat</span><h2 id="handName"></h2></div><span id="handCount"></span></div>
+    <div id="hand" class="hand" role="group" aria-label="Your cards"></div>
+    <div id="receipt"></div>
+    <div class="command"><div><b id="turnLabel"></b><p id="prompt"></p></div>
+      <div class="buttons"><button id="hintBtn">Hint</button><button id="passBtn">Pass</button><button id="actionBtn" class="primary">Play cards</button></div>
+    </div>
+  </section>
+  <details id="records"><summary>Table ledger <span id="lastEntry"></span></summary>
+    <div class="tabs"><button id="playTab" aria-pressed="true">This hand</button><button id="historyTab" aria-pressed="false">Succession</button></div>
+    <ol id="entries"></ol>
+  </details>
+</main>
+<dialog id="rules"><header><div><span class="eyebrow">Lower Docks</span><h2>House rules</h2></div><form method="dialog"><button>Close</button></form></header>
+  <dl>
+    <dt>The deal</dt><dd>Two standard packs and one joker per pack. The dealer rotates each hand. The first two seats after the dealer get fourteen cards and the other six get thirteen.</dd>
+    <dt>The lead</dt><dd>On the first hand, trump is drawn at random. The first seat clockwise after the dealer holding either 3♣ opens with it, alone or with other threes. After the first hand, the Godfather leads.</dd>
+    <dt>Cover or pass</dt><dd>Lead a single or up to eight of one rank. Cover with the same number. Ranks rise from 3 through ace to 2. An all-trump play beats any mixed or off-suit play of the same size. Within either group, only a strictly higher rank wins.</dd>
+    <dt>Blackout joker</dt><dd>Play one joker by itself on your turn to wipe any pile, including doubles, triples and larger sets. Everyone who passed comes back in. You take a fresh lead. If the joker was your last card, the next occupied seat clockwise leads.</dd>
+    <dt>Passing</dt><dd>A pass lasts until the pile clears. When everyone else has passed or gone out, the last seat to play leads again, or the next occupied seat clockwise if that seat went out.</dd>
+    <dt>Tribute, then trump</dt><dd>First out is Godfather (President). Before the next lead the Fall Guy (Asshole) sends their two best cards up and gets the Godfather’s two worst. The Runner (Vice Asshole) and Underboss (Vice President) do the same with one card. The four middle seats keep their hands. Jokers rank highest for tribute, then 2s. Tied ranks use suit order ♣ ♦ ♥ ♠, then pack I before II. The Godfather inspects the exchanged hand and chooses the new trump.</dd>
+  </dl><p class="fine">Select cards, then Play cards. Hint selects a legal play. Enter commits a selection from your hand. P passes.</p>
+</dialog>
+<dialog id="seats"><header><div><span class="eyebrow">Shared console</span><h2>Who’s at the table?</h2></div><form method="dialog"><button>Close</button></form></header>
+  <p>Check a faction for each person playing on this device. The console plays the remaining seats. With two or more people, each hand stays covered until its player is ready.</p>
+  <div class="preset"><button id="soloBtn">Efiishent solo</button><button id="allBtn">All eight people</button></div>
+  <div id="seatList"></div><button class="primary" id="applySeats">Take seats</button>
+</dialog>
+<div id="announce" class="sr" aria-live="polite"></div>
+<script src="engine.js"></script><script src="table.js"></script>
+</body></html>
